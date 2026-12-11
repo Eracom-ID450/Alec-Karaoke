@@ -8,9 +8,46 @@
       body {
         font-family: Arial, Helvetica, sans-serif;
       }
+
+      /* réglages toutes lignes */
+      .karaoke .karaoke-line {
+        font-size: 1.5rem;
+        margin: 0.4em 0;
+        transition:
+          opacity 0.2s,
+          color 0.2s;
+      }
+
+      /* lignes futures */
+      .karaoke-line {
+        color: black;
+      }
+
+      /* lignes passées */
+      .karaoke-past {
+        color: red;
+        opacity: 0.7;
+      }
+      /* ligne actuelle */
+      .karaoke-current {
+        font-weight: bold;
+      }
     </style>
   </head>
   <body>
-    <h1>Un titre</h1>
+    <h1>Cold - Nemzzz</h1>
+
+    <main id="stage"></main>
+
+    <script src="karaoke.js"></script>
+
+    <script type="module">
+      const k = new Karaoke(document.getElementById("stage"), {
+        compressWhitespace: true,
+        oneLine: false, // show every line; the current one gets .karaoke-current
+      });
+      await k.load("nemzzz-cold.lrc"); // or k.loadText(lrcString)
+      k.play();
+    </script>
   </body>
 </html>
